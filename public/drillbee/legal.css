@@ -1,0 +1,54 @@
+/* 약관·방침 문서 공용 스타일. 색은 앱(src/theme.ts)과 같다. */
+:root {
+  --bg: #f3f0e8; --surface: #fbfaf6; --surface2: #e8e4d9; --ink: #161513; --muted: #736d62; --line: #dcd6c8; --accent: #ff5a1f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11100f; --surface: #1a1917; --surface2: #262421; --ink: #f1ede4; --muted: #9a9387; --line: #2f2c28; --accent: #ff6b33; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased;
+}
+main { max-width: 680px; margin: 0 auto; padding: 40px 20px calc(72px + env(safe-area-inset-bottom)); }
+.brand { display: inline-block; font-size: 28px; font-weight: 900; letter-spacing: -1px; color: var(--ink); text-decoration: none; }
+.brand i { font-style: normal; color: var(--accent); }
+h1 { font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -0.5px; margin: 36px 0 6px; text-wrap: balance; }
+.meta { color: var(--muted); font-size: 13px; margin: 0; }
+.lead { margin: 20px 0 0; }
+.summary { background: var(--surface); border-radius: 22px; padding: 20px; margin: 28px 0 8px; }
+.summary h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.summary ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.summary li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; font-weight: 600; line-height: 1.5; }
+.summary li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
+section h2 { font-size: 20px; line-height: 1.35; font-weight: 700; margin: 44px 0 10px; }
+section h2 span { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 8px; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 20px; margin: 10px 0; }
+li { margin: 4px 0; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.table { overflow-x: auto; margin: 14px 0; border-radius: 16px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+/* 폰에서는 표를 가로로 밀지 않게 한 줄씩 쌓는다. */
+@media (max-width: 560px) {
+  table, tbody, tr, td { display: block; }
+  tr.head { display: none; }
+  tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  tr:last-child { border-bottom: 0; }
+  td { padding: 0; border: 0; }
+  td + td { margin-top: 8px; }
+  td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+  td:first-child { font-weight: 700; font-size: 15px; }
+  td:first-child::before { display: none; }
+}
+.steps { counter-reset: step; list-style: none; padding: 0; display: grid; gap: 10px; }
+.steps li { counter-increment: step; background: var(--surface); border-radius: 16px; padding: 14px 16px 14px 52px; position: relative; margin: 0; }
+.steps li::before { content: counter(step); position: absolute; left: 16px; top: 14px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.note { color: var(--muted); font-size: 14px; }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
