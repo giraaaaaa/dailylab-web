@@ -9,7 +9,7 @@ Daily Lab 사이트 — 오늘(Today) 앱 소개와 실험실. Vercel 정적 배
 | `/today/en` | `public/today/en/index.html` | 오늘 앱 영어 랜딩 (옛 `/en`은 308로 이동) | O |
 | `/ad` | `public/ad/index.html` | 광고 유입 전용 랜딩 (`?v=` 소재 매칭) | X (`noindex, follow`) |
 | `/privacy`, `/terms` | `public/*.html` | 법적 고지 | O |
-| `/drillbee/privacy`, `/drillbee/terms`, `/drillbee/delete-account` | `public/drillbee/*.html` | 드릴비 앱의 방침·약관·계정 삭제 안내. 앱과 스토어 등록정보가 이 주소를 연다 | O |
+| `/drillbee/privacy`, `/drillbee/terms`, `/drillbee/delete-account` | `public/drillbee/*.html` | 포켓세트(이전 이름 드릴비) 앱의 방침·약관·계정 삭제 안내. 앱과 스토어 등록정보가 이 주소를 연다 | O |
 | `/hf/*` | HyperFrames 컴포지션 | 영상 원본(플레이어가 iframe으로 재생) | X |
 
 ## 홈 워드마크 (`/`)
