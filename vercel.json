@@ -22,6 +22,11 @@
       "source": "/download",
       "destination": "https://apps.apple.com/kr/app/id6760692551",
       "permanent": false
+    },
+    {
+      "source": "/drillbee/:path*",
+      "destination": "/pocketset/:path*",
+      "permanent": true
     }
   ],
   "rewrites": [
