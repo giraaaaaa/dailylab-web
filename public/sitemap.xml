@@ -68,4 +68,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://www.dailylab.app/pocketset</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://www.dailylab.app/pocketset/assets/share.jpg</image:loc></image:image>
+  </url>
 </urlset>
