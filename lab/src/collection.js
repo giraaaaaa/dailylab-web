@@ -1,4 +1,4 @@
-const FEATURED = ['sol', 'sounding', 'horizon', 'glass', 'city']
+const FEATURED = ['sol', 'horizon', 'sounding', 'glass', 'city']
 
 // Keep direct URLs reachable without adding retired rooms to the tour.
 export function collection(rooms) {

@@ -1,4 +1,4 @@
-import{r as j,j as y}from"./index-BqFW0_lU.js";import{R as G}from"./Room-LdkHhi1b.js";import{B as W,F as B,W as T,O as U,S as V,C as X,V as H,P as k,a as _,D as I,M as D,b as q,H as O,c as Y,d as K,L as J,e as $,f as ee}from"./three.module-BSLaiYcT.js";import"./rooms-BF5JmXqa.js";const te=`
+import{r as j,j as y}from"./index-DMz0yNKj.js";import{R as G}from"./Room-C7A5Snb1.js";import{B as W,F as B,W as T,O as U,S as V,C as X,V as H,P as k,a as _,D as I,M as D,b as q,H as O,c as Y,d as K,L as J,e as $,f as ee}from"./three.module-BSLaiYcT.js";import"./rooms-QRNt4ePR.js";const te=`
 M23 229 Q19 218 25 210 L30 197 L28 176 Q21 155 28 139
 Q20 137 15 128 L8 112 Q20 114 32 124
 Q52 110 80 115 C113 119 125 112 136 90 L145 70

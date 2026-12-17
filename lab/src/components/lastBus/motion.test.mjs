@@ -64,7 +64,7 @@ test('short tap, cancellation and second touch keep water continuous', () => {
   assert.equal(s.phase, 'arrived')
 })
 test('featured rooms form a closed tour and retired URLs stay reachable', () => {
-  const featured = ['sol', 'sounding', 'horizon', 'glass', 'city']
+  const featured = ['sol', 'horizon', 'sounding', 'glass', 'city']
   const retired = ['prominence', 'shadow', 'last-bus', 'mirror', 'tiles', 'surface', 'portal', 'well', 'radio', 'wallpaper']
   const { main, neighbors } = collection([...featured, ...retired].map(id => ({ id })))
   assert.deepEqual(main.map(room => room.id), featured)
