@@ -1,98 +1,120 @@
-/* Daily Lab 홈. 색·글꼴은 tokens.css에서 온다(그 값은 home.js의 THEMES와 같아야 평면 <h1>이 첫 프레임과 겹친다). */
-@view-transition { navigation: auto; }
-
+@font-face {
+  font-family: Weave;
+  font-weight: 900;
+  src: url("fonts/geist-black-dl.woff2") format("woff2");
+  font-display: swap;
+}
+* { box-sizing: border-box }
 :root {
-  --bg: var(--dl-bg);
-  --ink: var(--dl-ink);
-  --muted: var(--dl-muted);
-  --accent: var(--dl-accent);
-  --gutter: clamp(20px, 3.2vw, 48px);
-  --ease: var(--dl-ease);
-  --sans: var(--dl-sans);
+  color-scheme: dark;
+  --gutter: clamp(20px, 3.8vw, 86px);
+  --inset: clamp(14px, 3.6svh, 58px);
+  background: #030308;
+  color: white;
+  scrollbar-width: none;
 }
-
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--bg); }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 400 15px/1.5 var(--sans); letter-spacing: -0.01em; word-break: keep-all;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
-
-/* 캔버스가 화면 전체를 덮고, 글자·링크는 그 위에 얹힌다. 링크가 아닌 곳은 전부 캔버스가 포인터를 받는다. */
-.frame {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100dvh;
-  display: grid; grid-template-rows: auto 1fr auto;
-}
+::-webkit-scrollbar { display: none }
+body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif }
+.live main { height: 550svh }
 .stage {
-  position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%;
-  opacity: 0; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #030308 url(weave-poster.jpg) center / 100% 100% no-repeat;
 }
-.gl .stage { opacity: 1; }
-.is-grabbing, .is-grabbing * { cursor: grabbing !important; }
-.top, .center, .bottom { position: relative; z-index: 1; pointer-events: none; }
-.top a, .bottom a { pointer-events: auto; }
-
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px var(--gutter) 0; font-size: 14px; }
-.hint { margin: 0; color: var(--muted); opacity: 0; transform: translateY(6px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
-.hint.show { opacity: 1; transform: none; }
-.hint.gone { opacity: 0; transform: translateY(-4px); transition-duration: .6s; }
-.contact { color: var(--muted); transition: color .3s; }
-.contact:hover { color: var(--ink); }
-
-/* 워드마크. WebGL이 준비되면 같은 자리에 같은 모양으로 그려지고, <h1>은 보이지 않게 남는다(스크린리더·검색용). */
-.center { display: grid; place-items: center; padding: 0 var(--gutter); }
-.mark {
-  margin: 0; font-family: var(--dl-mark); font-weight: 900;
-  font-size: min(19vw, 38vh); line-height: .92; letter-spacing: -0.03em; white-space: nowrap;
-  color: var(--ink); user-select: none; -webkit-user-select: none;
+canvas { width: 100%; height: 100%; display: none }
+.live canvas { display: block }
+.live .stage { background-image: none }
+h1 {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translate(-50%, -50%);
+  font-size: min(11.2vw, 18svh);
+  line-height: 1.15;
+  font-weight: 200;
+  letter-spacing: -.059em;
+  padding-right: .072em;
+  margin: 0;
+  white-space: nowrap;
+  pointer-events: none;
 }
-.mark .bl { display: inline-block; width: 0; height: 0; }
-.gl .mark { opacity: 0; }
-@media (max-aspect-ratio: 4/5) {
-  .center { place-items: center start; }
-  .mark { font-size: min(36vw, 24vh); line-height: .86; }
-  .mark .line { display: block; }
+a, button {
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
 }
-
-.bottom {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px;
-  padding: 0 var(--gutter) max(24px, env(safe-area-inset-bottom));
+a:focus-visible, button:focus-visible { outline: 2px solid white; outline-offset: 4px }
+header, footer {
+  position: absolute;
+  left: max(var(--gutter), env(safe-area-inset-left));
+  right: max(var(--gutter), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-shadow: 0 1px 10px #03030abb;
 }
-.exits { display: flex; gap: clamp(32px, 5vw, 88px); }
-.exit { display: grid; gap: 4px; padding: 6px 0; }
-.exit-name {
-  position: relative; justify-self: start; display: inline-flex; align-items: baseline; gap: .3em;
-  font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; line-height: 1.15; letter-spacing: -0.035em;
+header { top: max(var(--inset), env(safe-area-inset-top)) }
+footer { bottom: max(var(--inset), env(safe-area-inset-bottom)); display: none }
+.live footer { display: flex }
+header svg, footer svg { filter: drop-shadow(0 1px 6px #03030a70) }
+.emblem svg { width: 46px }
+.lab { display: flex; gap: 10px; font-size: 15px; font-weight: 550; letter-spacing: -.045em }
+.lab svg, .jump svg, .pause svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform .32s;
 }
-.exit-name::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px;
-  background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .7s var(--ease);
+.lab:hover svg { transform: translate(2px, -2px) }
+nav { display: flex; gap: 3px }
+nav button { min-width: 30px; width: 2.75vw }
+nav button::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  background: #ffffff50;
+  transition: background .35s, transform .3s;
 }
-.exit:hover .exit-name::after, .exit:focus-visible .exit-name::after { transform: scaleX(1); transform-origin: left; }
-.arrow { display: inline-block; font-weight: 400; transition: transform .7s var(--ease); }
-.exit:hover .arrow, .exit:focus-visible .arrow { transform: translateX(.2em); }
-.exit-desc { font-size: 14px; color: var(--muted); }
-.legal { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
-.legal a { transition: color .3s; }
-.legal a:hover { color: var(--ink); }
-
-/* 등장은 글자가 부푸는 동안 한 박자 늦게, 떠날 때는 링크들이 먼저 가라앉는다 */
-.reveal { animation: rise 1.1s var(--ease) both; animation-delay: calc(.6s + var(--i, 0) * 90ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.top, .bottom { transition: opacity .35s ease, transform .5s var(--ease); }
-.is-leaving .top, .is-leaving .bottom { opacity: 0; transform: translateY(10px); }
-
-@media (max-width: 640px) {
-  .top { padding-top: 18px; font-size: 13px; }
-  .bottom { display: grid; gap: 28px; }
-  .exits { display: grid; gap: 18px; }
-  .exit-name { font-size: 28px; }
+nav button[aria-current]::before, nav button:hover::before { background: white; transform: scaleY(1.45) }
+.jump {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .23em;
+  padding-left: .23em;
 }
+.jump svg { width: 17px }
+.jump:hover svg { transform: translateY(4px) }
+.jump.top svg { transform: rotate(180deg) }
+.pause { margin-right: -10px }
+.pause svg { width: 22px; stroke-width: 2.4 }
+.pause path:last-child { stroke-width: 1.6 }
+.pause:not(.paused) path:last-child, .paused path:first-child { display: none }
+@media(max-aspect-ratio: 1/1) {
+  h1 { font-size: 18vw; top: 24% }
+  .stage { background-image: url(weave-portrait.jpg) }
+}
+@media(max-width: 650px) {
+  .emblem svg { width: 37px }
+  .lab { font-size: 14px }
+  nav button { min-width: 24px }
+  .jump { font-size: 9px }
+}
+@media (max-height: 490px) { :root { --inset: 3px } }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { animation: none; }
-  .hint, .arrow, .exit-name::after, .top, .bottom { transition: none; }
+  *, *::before { transition: none !important }
 }

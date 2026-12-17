@@ -4,12 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Daily Lab</title>
-  <meta name="description" content="Daily Lab은 손끝에 반응하는 웹 실험과 일기 앱 '오늘'을 만듭니다." />
+  <meta name="description" content="스크롤을 따라 빛이 흐르고, 흩어지고, 다시 모입니다." />
   <link rel="canonical" href="https://www.dailylab.app/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Daily Lab" />
-  <meta name="theme-color" content="#F1F1EF" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#030308" />
   <meta name="format-detection" content="telephone=no" />
   <!-- 검색 엔진 소유 확인: 발급받은 코드로 교체 후 주석 해제 (홈에 있어야 인증됨)
   <meta name="google-site-verification" content="GOOGLE_CODE" />
@@ -21,13 +20,13 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:url" content="https://www.dailylab.app/" />
   <meta property="og:title" content="Daily Lab" />
-  <meta property="og:description" content="손끝에 반응하는 웹 실험과 일기 앱 '오늘'을 만듭니다." />
-  <meta property="og:image" content="https://www.dailylab.app/img/og-home.jpg" />
+  <meta property="og:description" content="스크롤을 따라 빛이 흐르고, 흩어지고, 다시 모입니다." />
+  <meta property="og:image" content="https://www.dailylab.app/img/og-weave.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="젤리처럼 부푼 Daily Lab 워드마크" />
+  <meta property="og:image:alt" content="빛의 파도 위에 떠 있는 Daily Lab 워드마크" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.dailylab.app/img/og-home.jpg" />
+  <meta name="twitter:image" content="https://www.dailylab.app/img/og-weave.jpg" />
 
   <link rel="icon" href="/img/icons/dailylab.ico?v=1" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" href="/img/icons/dailylab-32.png?v=1" sizes="32x32" />
@@ -35,15 +34,8 @@
   <link rel="apple-touch-icon" href="/img/icons/dailylab-180.png?v=1" sizes="180x180" />
 
   <link rel="preload" href="/assets/fonts/geist-black-dl.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin />
-  <link rel="stylesheet" href="/assets/tokens.css?v=1" />
-  <link rel="stylesheet" href="/assets/home.css?v=2" />
-
-  <script type="speculationrules">
-  { "prerender": [{ "where": { "or": [{ "href_matches": "/lab" }, { "href_matches": "/today" }] }, "eagerness": "moderate" }] }
-  </script>
-
+  <link rel="stylesheet" href="/assets/home.css?v=weave-1" />
+  <script defer src="/assets/home.js?v=weave-1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,9 +46,8 @@
         "name": "Daily Lab",
         "alternateName": "데일리랩",
         "url": "https://www.dailylab.app/",
-        "logo": { "@type": "ImageObject", "url": "https://www.dailylab.app/img/icons/icon-512.png", "width": 512, "height": 512 },
-        "email": "dailylab.apps@gmail.com",
-        "sameAs": ["https://apps.apple.com/kr/app/id6760692551"]
+        "logo": { "@type": "ImageObject", "url": "https://www.dailylab.app/img/icons/dailylab-512.png", "width": 512, "height": 512 },
+        "email": "dailylab.apps@gmail.com"
       },
       {
         "@type": "WebSite",
@@ -71,38 +62,29 @@
   </script>
 </head>
 <body>
-  <div class="frame">
-    <canvas class="stage" aria-hidden="true"></canvas>
-
-    <header class="top">
-      <p class="hint" aria-hidden="true">글자를 잡아당겨 보세요</p>
-      <a class="contact reveal" style="--i: 3" href="mailto:dailylab.apps@gmail.com">문의</a>
-    </header>
-
-    <main class="center">
-      <h1 class="mark"><span class="line"><i class="bl"></i>Daily</span> <span class="line"><i class="bl"></i>Lab</span></h1>
-    </main>
-
-    <div class="bottom">
-      <nav class="exits" aria-label="Daily Lab이 만드는 것">
-        <a class="exit reveal" style="--i: 0" href="/lab" data-exit>
-          <span class="exit-name">실험실<span class="arrow" aria-hidden="true">→</span></span>
-          <span class="exit-desc">손끝으로 만지는 웹 실험</span>
+  <main id="start">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <h1>Daily Lab</h1>
+      <header>
+        <a class="emblem" href="#start" aria-label="Daily Lab 처음으로">
+          <svg viewBox="0 0 52 36" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M2 23C17 -19 35 55 50 13M2 18C19 -27 33 63 50 18M2 13C21 -31 31 67 50 23M2 28C15 -11 37 47 50 8"/>
+          </svg>
         </a>
-        <a class="exit reveal" style="--i: 1" href="/today" data-exit>
-          <span class="exit-name">오늘<span class="arrow" aria-hidden="true">→</span></span>
-          <span class="exit-desc">AI가 답장하는 일기 앱</span>
-        </a>
-      </nav>
-      <footer class="legal reveal" style="--i: 2">
-        <span>© 2026 Daily Lab</span>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a class="lab" href="/lab">실험실 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+      </header>
+      <footer>
+        <nav aria-label="장면 이동">
+          <button aria-label="첫 장면, 빛의 물결" aria-current="step"></button>
+          <button aria-label="둘째 장면, 소용돌이"></button>
+          <button aria-label="셋째 장면, 폭발"></button>
+          <button aria-label="마지막 장면, Daily Lab"></button>
+        </nav>
+        <button class="jump" aria-label="다음 장면"><span>SCROLL</span><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1v19m-7-7 7 7 7-7"/></svg></button>
+        <button class="pause" aria-label="자동 움직임 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 4 19 12 7 20Z"/></svg></button>
       </footer>
     </div>
-  </div>
-
-  <script src="/assets/site.js" defer></script>
-  <script type="module" src="/assets/home.js?v=1"></script>
+  </main>
 </body>
 </html>
