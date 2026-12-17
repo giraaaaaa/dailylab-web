@@ -78,6 +78,7 @@ header svg, footer svg { filter: drop-shadow(0 1px 6px #03030a70) }
 }
 .lab:hover svg { transform: translate(2px, -2px) }
 nav { display: flex; gap: 3px }
+header nav { gap: clamp(20px, 2.6vw, 44px); align-items: center }
 nav button { min-width: 30px; width: 2.75vw }
 nav button::before {
   content: "";

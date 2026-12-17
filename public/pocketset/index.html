@@ -22,8 +22,9 @@
   <meta name="twitter:image" content="https://www.dailylab.app/pocketset/assets/share.jpg">
   <link rel="icon" href="/pocketset/assets/icon.png" type="image/png">
   <link rel="preload" href="/pocketset/assets/pocketset-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/pocketset/landing.css">
-  <script defer src="/pocketset/landing.js"></script>
+  <link rel="preload" href="/pocketset/assets/otter-3d.webp" as="image">
+  <link rel="stylesheet" href="/pocketset/landing.css?v=show-1">
+  <script defer src="/pocketset/landing.js?v=show-1"></script>
 </head>
 <body>
   <!-- Android 배포 설정. 정식 출시 시 data-store-url 한 곳에 공개 Play 주소를 넣는다. -->
@@ -38,73 +39,116 @@
   </dialog>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="15" rx="4"/><path d="M5.5 10h13M8.5 21l2-3m5 3-2-3M9 6.5h6"/><path d="M8.5 14h1m5 0h1"/></g></symbol>
-    <symbol id="download-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 16v4h16v-4"/></g></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.2 1c.1 1.2-.45 2.63-1.25 3.58-.84.99-2.21 1.76-3.58 1.64-.15-1.32.48-2.69 1.24-3.52C14.49 1.7 15.98 1.01 17.2 1Zm3.88 16.4c-.49 1.14-.74 1.66-1.37 2.66-1 1.49-2.3 3.34-3.98 3.36-1.49.01-1.88-.96-3.89-.96s-2.46.94-3.95.96C6.22 23.44 5 21.7 4 20.2 1.32 16.12.88 11.33 2.56 8.78c1.22-1.82 3.13-2.9 4.95-2.9 1.87 0 3 1 4.49 1 1.44 0 2.31-1 4.48-1 1.61 0 3.4.93 4.62 2.51-4.04 2.23-3.4 7.72-.02 9.01Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="#32a853" d="M3 2Q3 0 5 1l12 7-4 4z"/><path fill="#4285f4" d="M3 1.7 13.3 12 3 22.3Z"/><path fill="#fbbc04" d="m13 12 4-4 5.3 3q1.3 1 0 2L17 16Z"/><path fill="#ea4335" d="M3 22 13 12l4 4-12 7q-2 1-2-1Z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
-  <header id="top" class="mast wrap">
-    <a class="brand" href="#top" aria-label="포켓세트 처음으로"><img src="/pocketset/assets/icon.png" width="36" height="36" alt=""><span lang="en">Pocketset</span></a>
-    <nav aria-label="페이지 메뉴"><a class="nav-section" href="#journey">한 세트 미리보기</a><a class="nav-section" href="#tracks">학습 트랙</a><a class="nav-cta" href="#download">앱 다운로드 <span aria-hidden="true">↓</span></a></nav>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="포켓세트 처음으로"><img src="/pocketset/assets/icon.png" width="40" height="40" alt="">Pocketset</a>
+      <nav id="pages" aria-label="페이지 메뉴"><a href="#journey">앱 미리보기</a><a href="#tracks">한 문제 풀기</a><a href="/">Daily Lab <svg aria-hidden="true"><use href="#right"/></svg></a></nav>
+      <a class="get" href="#download">앱 다운로드 <svg aria-hidden="true"><use href="#down"/></svg></a>
+      <button class="menu" aria-expanded="false" aria-controls="pages" aria-label="메뉴"><i></i><i></i></button>
+    </div>
   </header>
+  <noscript><style>
+    .ride{height:auto}.stage{height:auto;position:static;padding:calc(var(--bar) + 6vw) 0 8vw}
+    .layout{display:flex;flex-direction:column;align-items:center;gap:50px}
+    .intro,.tour,.device{position:static;transform:none;opacity:1;width:auto}
+    .device{height:420px;max-width:55vw}.props,.route,.steps,.forward,.scroll,.pause,.menu,.quiz,.tracks,.trial{display:none!important}
+    .stories{display:block}.stories article{opacity:1;transform:none;margin-bottom:1.5rem}
+  </style></noscript>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <p class="line-name"><svg aria-hidden="true"><use href="#train"/></svg> 출퇴근 영어 앱, 포켓세트</p>
-        <h1 id="hero-heading">출퇴근 10분,<br>영어 <em>한 세트.</em></h1>
-        <p class="lead">지하철에서 폰 보는 시간에, 내 실력에 맞는<br class="wide-break"> 영어 한 세트를 풀어 보세요.</p>
-        <div class="actions">
-          <a class="button primary" href="https://apps.apple.com/kr/app/id6841726797"><svg aria-hidden="true"><use href="#download-icon"/></svg> App Store에서 받기</a>
-          <a class="button secondary" href="#android-beta" data-android>Android 베타 참여 <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="free">무료로 시작할 수 있어요.</p>
-      </div>
-      <figure class="ticket">
-        <div class="ticket-window">
-          <img src="/pocketset/assets/commute-720.webp" srcset="/pocketset/assets/commute-720.webp 720w, /pocketset/assets/commute-1248.webp 1248w" sizes="(max-width: 760px) 95vw, 54vw" width="1248" height="832" fetchpriority="high" alt="아침 햇살이 드는 지하철 좌석에서 수달이 Hello 카드를 들고 있어요.">
-        </div>
-        <figcaption class="ticket-stub">
-          <div class="ticket-route"><span>포켓세트 승차권</span><strong>출근길 <i aria-hidden="true"></i> 한 세트 완료</strong></div>
-          <div class="ticket-time"><span>소요 시간</span><strong>5–10<small>분</small></strong></div>
-        </figcaption>
-      </figure>
-      <a href="#journey" class="scroll-link"><span aria-hidden="true">↓</span> 스크롤로 한 세트 따라가기</a>
-    </section>
-    <section class="journey" id="journey" aria-label="한 세트 미리보기">
+    <div class="ride" id="top">
       <div class="stage">
-        <div class="map-lines" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="scene-wrap wrap">
-          <div class="journey-heading"><svg aria-hidden="true"><use href="#train"/></svg> 한 세트 미리보기</div>
-          <article class="scene">
-            <div class="scene-copy"><p class="station">첫 정거장 · 문장 만들기</p><h2>듣고, 맞추고, <br>내 문장으로.</h2><p>원어민 음성을 듣고 조각을 골라 문장을 완성해요. 레벨 테스트에서 시작해, 한 세트씩 내 실력에 맞춰 난이도가 바뀌어요.</p></div>
-            <img class="phone" src="/pocketset/assets/sentence.webp" width="540" height="1126" loading="lazy" alt="문장 만들기 화면. I wish, I had, known을 놓고 다음 조각을 고르는 중이에요.">
-          </article>
-          <article class="scene">
-            <div class="scene-copy"><p class="station">두 번째 정거장 · 오답 풀이</p><h2>틀린 자리에서 <br>이유까지.</h2><p>보기마다 왜 틀렸는지 짚어 줘요. 헷갈린 표현은 처음엔 자주, 익숙해지면 간격을 두고 다시 만나요.</p></div>
-            <img class="phone" src="/pocketset/assets/feedback.webp" width="540" height="1126" loading="lazy" alt="오답 해설 화면. be supposed to의 뜻과 예문, 다시 복습할 때를 알려 줘요.">
-          </article>
-          <article class="scene">
-            <div class="scene-copy"><p class="station">도착 · 학습 기록</p><h2>내릴 때쯤, <br>한 세트가 쌓여요.</h2><p>연속으로 출석한 날, 완벽히 익힌 단어, 공부한 시간이 기록에 남아요. 홈 화면 위젯과 출퇴근 알림으로 다음 세트도 이어 가요.</p></div>
-            <img class="phone" src="/pocketset/assets/records.webp" width="540" height="1126" loading="lazy" alt="학습 기록 예시. 최근 7일간 끝낸 세트와 색이 채워진 출석 달력이 보여요.">
-          </article>
-          <nav class="stops" aria-label="미리보기 장면 선택"><span class="rail" aria-hidden="true"><i></i><span class="train-position"><svg><use href="#train"/></svg></span></span><button type="button">문장</button><button type="button">오답</button><button type="button">기록</button></nav>
+        <div class="sunrise"></div>
+        <svg class="route" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="line" x1="0" y1="1" x2="1" y2=".35">
+              <stop stop-color="#ffc487"/><stop offset=".34" stop-color="#ff8b3d"/><stop offset=".54" stop-color="#ff6b15"/><stop offset=".75" stop-color="#ffad65"/><stop offset="1" stop-color="#ff7a25"/>
+            </linearGradient>
+            <path id="track" d="M-60 1030 C205 861 496 1104 792 789 S1198 740 1428 550 Q1607 415 1739 230"/>
+          </defs>
+          <use href="#track" stroke="#ef6110" stroke-width="120" transform="translate(0 9)"/>
+          <use href="#track" stroke="url(#line)" stroke-width="120"/>
+          <use href="#track" stroke="#fff4de" stroke-width="5" stroke-dasharray="26 23"/>
+        </svg>
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="wrap layout">
+          <section class="intro" aria-labelledby="hero">
+            <h1 id="hero">출퇴근 10분,<br>영어 <span>한 세트.<svg viewBox="0 0 330 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff681b" d="M2 17C62 -2 267 -7 328 14Q334 18 322 16Q156 2 8 23Q-2 24 2 17"/></svg></span></h1>
+            <p>지하철에서 폰 보는 시간에<br>포켓세트로 영어 한 세트를 끝내세요.</p>
+            <div class="actions">
+          <a class="store" href="https://apps.apple.com/kr/app/id6841726797" aria-label="App Store에서 포켓세트 받기"><svg aria-hidden="true"><use href="#apple"/></svg>App Store</a>
+          <a class="store android" href="#android-beta" data-android><svg aria-hidden="true"><use href="#play"/></svg>Android 베타</a>
+        </div>
+          </section>
+          <div class="device">
+            <div class="metal">
+              <div class="display">
+                <div class="status" aria-hidden="true"><b>9:41</b><i></i><svg viewBox="0 0 61 13"><path d="M1 11v-2h2v2zm4 0V7h2v4zm4 0V5h2v6zm4 0V3h2v8z" stroke="currentColor" stroke-linejoin="round"/><path d="M19 4Q26 -2 33 4l-1.7 1.8q-5.3-4.3-10.6 0zm2.7 3q4.3-3.9 8.6 0l-1.6 1.7q-2.7-2.1-5.4 0zm2.6 2.8q1.7-1.6 3.4 0l-1.7 2Z"/><rect x="37" y="1.8" width="20" height="9.5" fill="none" rx="2.5" stroke="#888"/><rect x="38.5" y="3.2" width="17" height="6.7" rx="1.3"/><rect x="58" y="5" width="1.5" height="3" rx=".7"/></svg></div>
+                <video class="clip active" aria-label="카페에서 커피 한 잔을 영어로 주문하는 문장 조립"  poster="/pocketset/assets/lesson-04.webp" data-src="/pocketset/assets/lesson-04.mp4" muted playsinline preload="none" loop></video>
+                <video class="clip" aria-label="원하는 사이즈를 묻는 문장 빈칸에 size를 선택하는 화면" aria-hidden="true" poster="/pocketset/assets/lesson-02.webp" data-src="/pocketset/assets/lesson-02.mp4" muted playsinline preload="none" loop></video>
+                <video class="clip" aria-label="오트밀크로 바꿔 달라는 문장의 오답 해설" aria-hidden="true" poster="/pocketset/assets/lesson-03.webp" data-src="/pocketset/assets/lesson-03.mp4" muted playsinline preload="none" loop></video>
+                <video class="clip" aria-label="최근 학습 기록과 출석 달력" aria-hidden="true" poster="/pocketset/assets/lesson-06.webp" data-src="/pocketset/assets/lesson-06.mp4" muted playsinline preload="none" loop></video>
+                <div class="home-bar"></div>
+              </div>
+            </div>
+            <div class="accessories" aria-hidden="true">
+              <div><img src="/pocketset/assets/cup-3d.webp" alt=""><img src="/pocketset/assets/check-3d.webp" alt=""></div>
+              <div><img src="/pocketset/assets/question-3d.webp" alt=""><img src="/pocketset/assets/pencil-3d.webp" alt=""></div>
+              <div><img src="/pocketset/assets/chart-3d.webp" alt=""><img src="/pocketset/assets/star-3d.webp" alt=""></div>
+            </div>
+            <div class="props" aria-hidden="true">
+              <img class="speech" src="/pocketset/assets/speech-3d.webp" alt="">
+              <img class="star" src="/pocketset/assets/star-3d.webp" alt="">
+              <img class="otter" src="/pocketset/assets/otter-3d.webp" alt="" fetchpriority="high">
+            </div>
+          </div>
+          <section aria-label="한 세트 미리보기" class="tour" id="journey">
+            <div class="steps" role="group" aria-label="학습 단계"><button>문제</button><button>해설</button><button>기록</button></div>
+            <div class="stories" aria-live="polite">
+              <article><h2>주문할 때 쓰는<br>영어부터.</h2><p>“어떤 사이즈로 드릴까요?” 카페에서 듣게 될 질문을 읽고 빈칸에 들어갈 단어를 골라요.</p></article>
+              <article><h2>왜 틀렸을까?<br>답 옆에 이유까지.</h2><p>오트밀크로 바꾸고 싶을 때, 왜 replace 대신 instead를 쓸까요? 고른 답과 정답의 차이를 그 자리에서 확인해요.</p></article>
+              <article><h2>한 세트씩,<br>쌓이는 기록.</h2><p>이번 주에 끝낸 세트와 정답률을 한눈에 보고, 출석 달력에서 꾸준히 공부한 날을 확인해요.</p></article>
+            </div>
+            <button class="forward">다음 장면 <svg aria-hidden="true"><use href="#right"/></svg></button>
+          </section>
+        </div>
+        <a href="#journey" class="scroll"><svg aria-hidden="true"><use href="#right"/></svg>스크롤로 살펴보기</a>
+        <button class="pause" aria-label="앱 영상 일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-linecap="round" stroke-width="3"/><path d="M6 4v16l14-8z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <section class="trial" id="tracks" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="trial-copy">
+          <h2 id="try-title">이번엔 직접<br>풀어볼까요?</h2>
+          <p>학습 트랙을 고르고 영어 조각을 순서대로 눌러 문장을 완성해 보세요.</p>
+          <div class="tracks" role="group" aria-label="학습 트랙 선택"><button aria-pressed="true">생활영어</button><button aria-pressed="false">토익</button><button aria-pressed="false">토플</button></div>
+        </div>
+        <div class="quiz">
+          <div class="tools"><span>포켓세트 체험 문제</span><button class="sound" aria-pressed="false">효과음 <span>꺼짐</span></button></div>
+          <figure><img width="350" height="180" src="/pocketset/assets/cafe.webp" alt=""><figcaption>커피 한 잔 주시겠어요?</figcaption></figure>
+          <div class="answer" aria-label="내가 만든 문장"></div>
+          <div class="pool" aria-label="단어 조각"></div>
+          <p class="hint" role="status"></p>
+          <div class="check-row"><button class="reset">다시 놓기</button><button class="check" disabled>확인</button></div>
+          <noscript>Can I get a coffee, please?</noscript>
         </div>
       </div>
     </section>
-    <section id="tracks" class="tracks wrap" aria-labelledby="track-title">
-      <div class="track-intro"><h2 id="track-title">어떤 영어를 <br>챙겨 갈까요?</h2><p>오늘의 목적지에 맞춰 트랙을 골라 보세요.</p>
-        <div class="track-switch" aria-label="학습 트랙 선택"><button type="button" aria-pressed="true" aria-controls="daily">생활영어</button><button type="button" aria-pressed="false" aria-controls="toeic">토익</button><button type="button" aria-pressed="false" aria-controls="toefl">토플</button></div>
-      </div>
-      <div class="track-examples">
-        <article id="daily" class="pass"><div class="pass-art"><img src="/pocketset/assets/cafe.webp" alt="" width="400" height="192" loading="lazy"></div><div class="pass-copy"><p>생활영어 · 카페에서</p><h3 lang="en">A coffee, please.</h3><p>커피 한 잔 주문하는 첫걸음부터 공항·병원까지, 할 수 있게 된 27가지 상황을 도장 지도에 채워요.</p></div></article>
-        <article id="toeic" class="pass"><div class="pass-art"><img src="/pocketset/assets/meetings.webp" alt="" width="345" height="246" loading="lazy"></div><div class="pass-copy"><p>토익 · 회의에서</p><h3 lang="en">When is the report due?</h3><p>보고서 마감부터 회의 일정까지, 업무에서 자주 만나는 어휘와 문장 구조를 익혀요.</p></div></article>
-        <article id="toefl" class="pass"><div class="pass-art"><img src="/pocketset/assets/plans.webp" alt="" width="383" height="246" loading="lazy"></div><div class="pass-copy"><p>토플 · 캠퍼스에서</p><h3 lang="en">What did you think of the guest speaker?</h3><p>강연을 듣고 친구와 감상을 나누듯, 캠퍼스 대화에서 상대의 말에 이어질 영어 문장을 만들어요.</p></div></article>
+    <section id="download" class="download" aria-labelledby="download-title">
+      <picture><source media="(max-width:650px)" srcset="/pocketset/assets/commute-720.webp"><img width="1248" height="832" loading="lazy" src="/pocketset/assets/commute-1248.webp" alt="지하철에서 Hello 카드를 건네는 포켓세트 수달"></picture>
+      <div class="wrap">
+        <h2 id="download-title">다음 출근길에,<br>한 세트 해요.</h2>
+        <p>포켓세트에서 무료로 시작하세요.</p>
+        <div class="actions">
+          <a class="store" href="https://apps.apple.com/kr/app/id6841726797" aria-label="App Store에서 포켓세트 받기"><svg aria-hidden="true"><use href="#apple"/></svg>App Store</a>
+          <a class="store android" href="#android-beta" data-android><svg aria-hidden="true"><use href="#play"/></svg>Android 베타</a>
+        </div>
       </div>
     </section>
-    <section id="download" class="download" aria-labelledby="download-title"><div class="download-inner wrap">
-      <div><h2 id="download-title">다음 출근길에,<br>한 세트 해요.</h2><p>포켓세트에서 무료로 시작하세요.</p>
-      <div class="actions"><a class="button primary" href="https://apps.apple.com/kr/app/id6841726797"><svg aria-hidden="true"><use href="#download-icon"/></svg> App Store에서 받기</a><a class="button secondary" href="#android-beta" data-android>Android 베타 참여 <span aria-hidden="true">↗</span></a></div></div>
-      <img src="/pocketset/assets/otter.webp" width="460" height="445" loading="lazy" alt="영어 카드를 내미는 포켓세트 수달">
-    </div></section>
   </main>
   <footer class="wrap"><a class="brand" href="#top"><img src="/pocketset/assets/icon.png" width="28" height="28" alt=""><span lang="en">Pocketset</span></a><nav aria-label="꼬리말"><a href="/pocketset/privacy">개인정보처리방침</a><a href="/pocketset/terms">이용약관</a><a href="/pocketset/delete-account">계정 삭제</a><a href="/">데일리랩 홈</a><a href="https://www.youtube.com/@dailylabapps">데일리랩 YouTube ↗</a></nav></footer>
 </body>
