@@ -21,6 +21,11 @@ export function loadable(load) {
 }
 
 export const pages = {
+  sol: loadable(() => import('./pages/LabSol')),
+  prominence: loadable(() => import('./pages/LabProminence')),
+  shadow: loadable(() => import('./pages/LabShadow')),
+  sounding: loadable(() => import('./pages/LabSounding')),
+  lastBus: loadable(() => import('./pages/LabLastBus')),
   index: loadable(() => import('./pages/Lab')),
   tactile: loadable(() => import('./pages/LabTactile')),
   horizon: loadable(() => import('./pages/LabHorizon')),
@@ -31,7 +36,7 @@ export const pages = {
   radio: loadable(() => import('./pages/LabRadio')),
   wallpaper: loadable(() => import('./pages/LabWallpaper')),
 }
-const pageOf = { '/tiles': pages.tactile, '/surface': pages.tactile, '/horizon': pages.horizon, '/glass': pages.glass, '/portal': pages.spatial, '/city': pages.spatial, '/well': pages.well, '/mirror': pages.mirror, '/radio': pages.radio, '/wallpaper': pages.wallpaper }
+const pageOf = { '/sol': pages.sol, '/prominence': pages.prominence, '/shadow': pages.shadow, '/sounding': pages.sounding, '/last-bus': pages.lastBus, '/tiles': pages.tactile, '/surface': pages.tactile, '/horizon': pages.horizon, '/glass': pages.glass, '/portal': pages.spatial, '/city': pages.spatial, '/well': pages.well, '/mirror': pages.mirror, '/radio': pages.radio, '/wallpaper': pages.wallpaper }
 export const preloadPath = (to) => (pageOf[to] ?? pages.index).preload()
 
 export function useMorph() {
@@ -41,7 +46,13 @@ export function useMorph() {
     const go = () => navigate(to, { state })
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!document.startViewTransition || reduce) { go(); return }
-    if (media) media.style.viewTransitionName = 'room-media'
+    // On return the shelf marks the previous room. Only the next source may keep that name.
+    if (media) {
+      for (const previous of document.querySelectorAll('.shelf-media')) {
+        if (previous !== media) previous.style.viewTransitionName = ''
+      }
+      media.style.viewTransitionName = 'room-media'
+    }
     const vt = document.startViewTransition(() => flushSync(go))
     vt.finished.catch(() => {}).finally(() => { if (media?.isConnected) media.style.viewTransitionName = '' })
   }, [navigate])
