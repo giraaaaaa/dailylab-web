@@ -1,6 +1,6 @@
 /* Daily Lab 실험실. 색·글꼴은 홈과 같은 tokens.css(--dl-*)에서 온다.
    실험 페이지들이 쓰는 짧은 변수 이름(--ink, --muted …)은 그 값을 가리키는 별칭이다.
-   목록은 시스템 다크 모드를 따르고, 실험 방은 장면 색에 맞춘 고정 틀(components/Room)을 쓴다. */
+   전시는 어두운 배경을 쓰고, 실험 방은 장면 색에 맞춘 고정 틀(components/Room)을 쓴다. */
 :root {
   --bg: var(--dl-bg);
   --card: var(--dl-surface);
@@ -28,21 +28,4 @@ body {
 ::selection { background: var(--accent-soft); }
 @view-transition { navigation: auto; } /* 홈에서 넘어올 때 부드럽게(지원 브라우저만) */
 
-.lab-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); }
-.lab-header-inner { max-width: 1240px; height: 56px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 14px; }
-.lab-mark { color: var(--ink); font-family: var(--dl-mark); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; }
-.lab-section { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); }
-.lab-section.active { color: var(--ink); background: var(--card); }
-.lab-header a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-.lab-loading { min-height: calc(100svh - 56px); }
-.lab-footer { max-width: 1240px; margin: 0 auto; padding: 28px 24px 44px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; }
-.lab-footer p { margin: 0; }
-.lab-footer nav { display: flex; gap: 18px; }
-.lab-footer a { color: var(--muted); text-decoration: none; }
-.lab-footer a:hover { color: var(--ink); text-decoration: underline; }
-
-@media (max-width: 760px) {
-  .lab-header-inner { height: 52px; padding: 0 16px; gap: 10px; }
-  .lab-mark { font-size: 17px; }
-}
+.lab-loading { min-height: 100dvh; background: #030308; }

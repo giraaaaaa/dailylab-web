@@ -2,10 +2,7 @@ import { useCallback } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
 
-/* 목록 ↔ 방, 방 ↔ 방 이동을 View Transition으로 잇는다.
-   목록 칸의 영상과 방의 무대가 같은 이름(room-media)을 가져서, 누른 칸이 그대로 화면 가득 커지며 방이 된다.
-   새 화면은 전환 콜백 안에서 동기로 그려져야 하므로, 페이지 코드를 먼저 받아 두고(preload) flushSync로 바꾼다. */
-
+// 전시장과 실험 방은 같은 room-media 전환 이름을 사용한다.
 // React.lazy 대신: 한 번 받아 둔 페이지는 다음부터 곧바로(동기로) 그려진다
 export function loadable(load) {
   let mod = null
@@ -41,20 +38,13 @@ export const preloadPath = (to) => (pageOf[to] ?? pages.index).preload()
 
 export function useMorph() {
   const navigate = useNavigate()
-  return useCallback(async (to, { state, media } = {}) => {
+  return useCallback(async (to, { state } = {}) => {
     await preloadPath(to)
     const go = () => navigate(to, { state })
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!document.startViewTransition || reduce) { go(); return }
-    // On return the shelf marks the previous room. Only the next source may keep that name.
-    if (media) {
-      for (const previous of document.querySelectorAll('.shelf-media')) {
-        if (previous !== media) previous.style.viewTransitionName = ''
-      }
-      media.style.viewTransitionName = 'room-media'
-    }
     const vt = document.startViewTransition(() => flushSync(go))
-    vt.finished.catch(() => {}).finally(() => { if (media?.isConnected) media.style.viewTransitionName = '' })
+    vt.finished.catch(() => {})
   }, [navigate])
 }
 
