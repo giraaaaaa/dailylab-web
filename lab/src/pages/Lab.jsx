@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useMedia } from '../components/support'
 import { preloadPath, useMorph } from '../nav'
-import { ROOMS } from '../rooms'
+import { main } from '../rooms'
 import './Lab.css'
 
 /* 실험실 목록. 실험마다 칸 하나, 칸마다 그 방을 녹화한 소리 없는 반복 영상.
@@ -31,8 +31,8 @@ function Loop({ room, reduced, named }) {
 export default function Lab() {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const morph = useMorph()
-  const from = useLocation().state?.from
-
+  const location = useLocation()
+  const from = location.state?.from
   useEffect(() => {
     const previous = document.title
     document.title = '실험실 · Daily Lab'
@@ -42,8 +42,7 @@ export default function Lab() {
   // 방에서 돌아오면 보던 자리로(전환이 새 화면을 찍기 전에 맞춰야 해서 layout effect)
   useLayoutEffect(() => {
     if (!from) return
-    const y = Number(sessionStorage.getItem(SCROLL_KEY) || 0)
-    window.scrollTo(0, y)
+    try { window.scrollTo(0, Number(sessionStorage.getItem(SCROLL_KEY) || 0)) } catch { /* storage unavailable */ }
   }, [from])
 
   const open = (room) => (e) => {
@@ -53,13 +52,9 @@ export default function Lab() {
     morph(room.path, { media: e.currentTarget.querySelector('.shelf-media') })
   }
 
-  return <main className="shelf-page">
-    <header className="shelf-intro">
-      <h1>별일 없이, 자꾸 만지게.</h1>
-      <p>딸깍 맞물리거나, 탱글하게 돌아오거나. 잡고, 당기고, 놓아보세요.</p>
-    </header>
+  const shelf = (rooms) => (
     <ul className="shelf">
-      {ROOMS.map((room) => <li key={room.id} className={`shelf-cell shelf-${room.id}`}>
+      {rooms.map((room) => <li key={room.id} className={`shelf-cell shelf-${room.id}`}>
         <a href={`/lab${room.path}`} onClick={open(room)} onPointerEnter={() => preloadPath(room.path)} onFocus={() => preloadPath(room.path)}>
           <Loop room={room} reduced={reduced} named={from === room.id} />
           <span className="shelf-caption">
@@ -70,5 +65,12 @@ export default function Lab() {
         </a>
       </li>)}
     </ul>
+  )
+
+  return <main className="shelf-page">
+    <header className="shelf-intro">
+      <h1>별일 없이, 자꾸 만지게.</h1>
+    </header>
+    {shelf(main)}
   </main>
 }

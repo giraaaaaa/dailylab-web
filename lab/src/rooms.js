@@ -1,3 +1,17 @@
+import { collection } from './collection'
+import shadowLoop from './assets/loops/shadow.mp4'
+import shadowPoster from './assets/loops/shadow.jpg'
+import solLoop from './assets/loops/sol.mp4'
+import solPoster from './assets/loops/sol.jpg'
+import solStill from './assets/loops/sol-still.jpg'
+import prominenceLoop from './assets/loops/prominence.mp4'
+import prominencePoster from './assets/loops/prominence.jpg'
+import soundingLoop from './assets/loops/sounding.mp4'
+import soundingPoster from './assets/loops/sounding.jpg'
+import soundingStill from './assets/loops/sounding-still.jpg'
+import lastBusLoop from './assets/loops/last-bus.mp4'
+import lastBusPoster from './assets/loops/last-bus.jpg'
+import lastBusStill from './assets/loops/last-bus-still.jpg'
 import tilesLoop from './assets/loops/tiles.mp4'
 import tilesPoster from './assets/loops/tiles.jpg'
 import tilesStill from './assets/loops/tiles-still.jpg'
@@ -21,11 +35,21 @@ import radioPoster from './assets/loops/radio.jpg'
 import wallpaperLoop from './assets/loops/wallpaper.mp4'
 import wallpaperPoster from './assets/loops/wallpaper.jpg'
 
-/* 실험실의 방 목록. 이 순서가 목록(선반) 순서이자 방 안의 이전/다음 순서다.
+/* 실험실의 방 목록. 목록과 순환 순서는 collection.js에서 정한다.
    loop·poster는 목록 칸에 쓰는 녹화 영상과 첫 장면, still은 방이 열릴 때 장면이 그려지기 전까지 깔아 두는 그림
    (타일·탄성 막은 칸용 영상을 물건 쪽으로 잘라 두어서 방에선 자르지 않은 장면을 따로 쓴다).
    영상은 각 방을 헤드리스 Chrome으로 몇 초씩 녹화한 것(README 참고). */
 export const ROOMS = [
+  { id: 'sol', title: '태양', feel: '지구 109개가 나란히.', loop: solLoop, poster: solPoster, still: solStill,
+    summary: '태양을 돌려 보고 표면 가까이에서 분출을 관찰하세요.', tags: ['WebGL 2', '차등 자전', '절차적 텍스처'] },
+  { id: 'prominence', title: '홍염', feel: '태양을 뜯어내는 순간.', loop: prominenceLoop, poster: prominencePoster,
+    summary: '홍염을 당겼다가 빠르게 튕겨 우주로 날려 보내세요.', tags: ['자기장', '스프링', '가산 혼합'] },
+  { id: 'shadow', title: '그림자 두 마리', feel: '빛이 닿는 각도.', loop: shadowLoop, poster: shadowPoster,
+    summary: '조명을 움직여 조각 안에 숨은 두 동물을 찾습니다.', tags: ['입체 조각', '투영', '실루엣'] },
+  { id: 'sounding', title: '측심', feel: '누가 답했을까.', loop: soundingLoop, poster: soundingPoster, still: soundingStill,
+    summary: '탐사음을 보낸 뒤 어둠 속에서 같은 박자가 돌아옵니다.', tags: ['음파', '잔상', '깊이 버퍼'] },
+  { id: 'last-bus', title: '막차', feel: '조금만 더 기다려.', loop: lastBusLoop, poster: lastBusPoster, still: lastBusStill,
+    summary: '바다 한가운데 정류장에서 막차를 기다립니다.', tags: ['사전 렌더링', '구간 재생', '수면 변형'] },
   { id: 'horizon', title: '사건의 지평선', feel: '휘고, 빨려들고.', loop: horizonLoop, poster: horizonPoster,
     summary: '블랙홀 곁을 지나는 빛이 어떻게 휘는지 픽셀마다 실시간으로 계산합니다.', tags: ['광선 추적', '도플러 빔', '시간 지연'] },
   { id: 'tiles', title: '자석 타일', feel: '딸깍, 착.', loop: tilesLoop, poster: tilesPoster, still: tilesStill,
@@ -48,8 +72,4 @@ export const ROOMS = [
     summary: '한 겹 뜯으면 그 아래 또 한 겹. 맨 아래에는 누가 무언가를 적어 두었습니다.', tags: ['종이 말림', '겹 마스크', '절차적 무늬'] },
 ].map((room) => ({ ...room, path: `/${room.id}`, still: room.still ?? room.poster }))
 
-export function neighbors(id) {
-  const i = ROOMS.findIndex((room) => room.id === id)
-  const n = ROOMS.length
-  return { room: ROOMS[i], prev: ROOMS[(i - 1 + n) % n], next: ROOMS[(i + 1) % n] }
-}
+export const { main, neighbors } = collection(ROOMS)
