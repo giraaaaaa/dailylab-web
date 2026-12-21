@@ -101,6 +101,11 @@ void main(){
     goal+=fit*pull*(.32*d+vec2(.013*sin(a),.019*cos(a)));
     float sweep=sin(settle*3.14159);
     pos=mix(pos,goal,settle)+sweep*fit*vec2(-dir.y,dir.x)*(.12+.65*seed);
+    // Release the very same letter particles into the incoming gold surface.
+    float release=smoothstep(1.035+.05*seed,1.165+.065*extra,p);
+    pos+=release*(.8+extra)*fit*vec2(.5*dir.x,dir.y+.48)
+         +release*goal*.42;
+    ink=mix(ink,vec3(1.,.43,.04),release);
     float twinkle=.68+.32*sin(17.*a+clock*1.8);
     float spark=pow(seed,12.)*twinkle;
     float roll=smoothstep(.53,.61,p)*(1.-smoothstep(.669,.824,p));
@@ -115,6 +120,7 @@ void main(){
     energy=mix(energy,1.03+flash,settle);
     vec3 glow=mix(ink,spectrum(.5+.49*sin(a+1.4)),lift);
     glow=mix(glow,spectrum(order)+.065+.24*pull,settle);
+    glow=mix(glow,vec3(1.,.45,.035),release);
     rgb=energy*(glow+flash*vec3(.42,.5,.62)+.085*lift*(1.-settle))*(1.-.84*smoothstep(.48,.552,p)*(1.-boom));
   #endif
   gl_Position=vec4(pos,0.,1.);
@@ -275,7 +281,7 @@ function renderer(gl){
 }
 const canvas=document.querySelector('canvas')
 const heading=document.querySelector('h1')
-const nav=Array.from(document.querySelectorAll('nav button'))
+const nav=Array.from(document.querySelectorAll('footer nav button'))
 const pause=document.querySelector('.pause')
 const jump=document.querySelector('.jump')
 const media=matchMedia('(prefers-reduced-motion: reduce)')
@@ -284,11 +290,12 @@ const smooth=(a,b,x)=>{
   const t=Math.max(0,Math.min(1,(x-a)/(b-a)))
   return t*t*(3-2*t)
 }
-let previousFade=-1,engine,request=0,paused=media.matches,active=-1,goBack=false
+let previousFade=-1,engine,request=0,paused=media.matches,active=-1,atEnd=false
 let phase=0,clock=0,last=0,quality=1,slow=0
 const cursor=new Float32Array(3),destination=[0,0,0]
-const maxY=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight)
-const scrollPhase=()=>Math.max(0,Math.min(1,scrollY/maxY()))
+const stage=document.querySelector('.stage')
+let tour,range=1
+const scrollPhase=()=>Math.max(0,scrollY/range)+(engine?0:1)
 function paint(p,time,point){
   const fade=smooth(.015,.16,p)
   if(fade!==previousFade){
@@ -305,18 +312,18 @@ function paint(p,time,point){
       else button.removeAttribute('aria-current')
     })
   }
-  if(goBack!==(p>.98)){
-    goBack=p>.98
-    jump.classList.toggle('top',goBack)
-    jump.setAttribute('aria-label',goBack?'처음으로':'다음 장면')
-    jump.querySelector('span').textContent=goBack?'TOP':'SCROLL'
+  if(atEnd!==(p>.98)){
+    atEnd=p>.98
+    jump.setAttribute('aria-label',atEnd?'프로젝트 보기':'다음 장면')
+    jump.querySelector('span').textContent=atEnd?'PROJECTS':'SCROLL'
   }
 }
 function wake(){
-  if(!request&&engine&&!document.hidden)request=requestAnimationFrame(tick)
+  if(!request&&tour&&!document.hidden)request=requestAnimationFrame(tick)
 }
 function tick(now){
   request=0
+  if(!innerWidth||!innerHeight)return
   const gap=now-last
   const target=scrollPhase()
   const dt=Math.min(52,gap)
@@ -332,7 +339,7 @@ function tick(now){
     clock+=dt/1000
     // Reduce the strand count and framebuffer only after sustained slow frames.
     slow=gap>46&&gap<180?slow+1:Math.max(0,slow-1)
-    if(slow>24&&quality>.74){
+    if(engine&&phase<1.28&&slow>24&&quality>.74){
       quality*=.84
       slow=0
       engine.resize(innerWidth,innerHeight,quality)
@@ -340,13 +347,23 @@ function tick(now){
   }
   last=now
   phase=scrolling&&!paused?phase+(target-phase)*(1-Math.exp(-dt/65)):target
-  const at=paused&&media.matches?marks[phase<.22?0:phase<.54?1:phase<.83?2:3]:phase
-  paint(at,clock,cursor)
+  const reduced=paused&&media.matches
+  const at=reduced?marks[phase<.22?0:phase<.54?1:phase<.83?2:3]:phase
+  if(!engine){
+    heading.style.opacity=1-smooth(1,1.17,phase)
+  }else if(phase<1.28)paint(at,clock,cursor)
+  else if(previousFade!==1){heading.style.opacity=0;previousFade=1}
+  tour.draw(phase,clock,cursor,dt,paused,reduced)
   if(!paused)wake()
 }
-function resize(){
-  if(!engine)return
-  engine.resize(innerWidth,innerHeight,quality)
+function resize(event){
+  if(!tour||!innerWidth||!innerHeight)return
+  const previous=range
+  range=engine?document.querySelector(".stops").offsetTop:(document.documentElement.scrollHeight-innerHeight)*4.5/6.38
+  if(event?.type==='resize' && previous>1 && range!==previous){
+    scrollTo({top:Math.max(0,phase-(engine?0:1))*range,behavior:'instant'})
+  }
+  engine?.resize(innerWidth,innerHeight,quality)
   last=0
   wake()
 }
@@ -358,11 +375,22 @@ function setPaused(value){
   wake()
 }
 function seek(p){
-  scrollTo({top:p*maxY(),behavior:paused?'instant':'smooth'})
+  scrollTo({top:(p-(engine?0:1))*range,behavior:paused?'instant':'smooth'})
 }
 nav.forEach((button,i)=>button.addEventListener('click',()=>seek(marks[i])))
 document.querySelector('.emblem').addEventListener('click',e=>{e.preventDefault();seek(0)})
-jump.addEventListener('click',()=>seek(goBack?0:(paused&&media.matches?marks[active+1]:(marks.find(v=>v>phase+.025)??1))))
+jump.addEventListener('click',()=>{
+  if(!engine||atEnd) tour.go(0)
+  else seek(paused&&media.matches?marks[active+1]:(marks.find(v=>v>phase+.025)??1))
+})
+stage.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]')
+  if(!link || e.defaultPrevented || e.metaKey || e.ctrlKey)return
+  const target=tour?document.querySelector(link.hash):document.querySelector('.pocket')
+  if(!target)return
+  e.preventDefault()
+  target.scrollIntoView({behavior:paused?'instant':'smooth'})
+})
 pause.addEventListener('click',()=>setPaused(!paused))
 media.addEventListener('change',()=>setPaused(media.matches))
 window.addEventListener('pointermove',e=>{
@@ -378,25 +406,33 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){cancelAnimationFrame(request);request=0}
   else {last=performance.now();wake()}
 })
-function fallback(){
-  cancelAnimationFrame(request)
-  request=0
-  engine=null
-  previousFade=-1
-  document.documentElement.classList.remove('live')
-  heading.removeAttribute('style')
-}
 function init(){
+  // A newly opened or restored tab can briefly have a zero-size viewport.
+  if(!innerWidth||!innerHeight){
+    window.addEventListener('resize',init,{once:true})
+    return
+  }
+  const restoring=!!tour
+  const y=scrollPhase()
   try{
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false})
-    if(!gl)return
-    engine=renderer(gl)
-    document.documentElement.classList.add('live')
-    resize()
-    setPaused(paused)
-  }catch(e){console.warn(e);fallback()}
+    engine=gl&&!gl.isContextLost()?renderer(gl):null
+  }catch(e){console.warn(e);engine=null}
+  tour ??= createTour(stage,seek)
+  document.documentElement.classList.add('live')
+  document.documentElement.classList.toggle('poster',!engine)
+  previousFade=-1
+  resize()
+  if(restoring){
+    scrollTo({top:Math.max(0,y-(engine?0:1))*range,behavior:'instant'})
+  }else if(location.hash){
+    const anchor=document.getElementById(location.hash.slice(1))
+    if(anchor?.parentElement.classList.contains('stops'))anchor.scrollIntoView()
+  }
+  phase=scrollPhase()
+  setPaused(paused)
 }
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();init()})
 canvas.addEventListener('webglcontextrestored',init)
 document.fonts.load('900 246px Weave','Daily Lab').then(init,init)
 })()

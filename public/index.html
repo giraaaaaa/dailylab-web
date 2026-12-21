@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Daily Lab</title>
-  <meta name="description" content="스크롤을 따라 빛이 흐르고, 흩어지고, 다시 모입니다." />
+  <meta name="description" content="빛의 물결을 따라 포켓세트, Hushfield와 데일리랩의 웹 실험을 만나보세요." />
   <link rel="canonical" href="https://www.dailylab.app/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Daily Lab" />
@@ -20,7 +20,7 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:url" content="https://www.dailylab.app/" />
   <meta property="og:title" content="Daily Lab" />
-  <meta property="og:description" content="스크롤을 따라 빛이 흐르고, 흩어지고, 다시 모입니다." />
+  <meta property="og:description" content="빛의 물결을 따라 포켓세트, Hushfield와 데일리랩의 웹 실험을 만나보세요." />
   <meta property="og:image" content="https://www.dailylab.app/img/og-weave.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -34,8 +34,12 @@
   <link rel="apple-touch-icon" href="/img/icons/dailylab-180.png?v=1" sizes="180x180" />
 
   <link rel="preload" href="/assets/fonts/geist-black-dl.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/home.css?v=weave-2" />
-  <script defer src="/assets/home.js?v=weave-1"></script>
+  <link rel="stylesheet" href="/assets/home.css?v=rail1" />
+  <link rel="stylesheet" href="/assets/gallery.css?v=rail1" />
+  <script defer src="/assets/room-camera.js?v=rail1"></script>
+  <script defer src="/assets/room.js?v=rail1"></script>
+  <script defer src="/assets/gallery.js?v=rail1"></script>
+  <script defer src="/assets/home.js?v=rail1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,10 +66,75 @@
   </script>
 </head>
 <body>
-  <main id="start">
+  <main>
+  <div id="start">
     <div class="stage">
       <canvas aria-hidden="true"></canvas>
       <h1>Daily Lab</h1>
+      <div class="collection">
+        <section class="world pocket">
+          <div class="carriage" aria-hidden="true">
+            <img src="/assets/commute.png" width="1672" height="941" alt="">
+            <div class="skyline"><canvas></canvas></div>
+          </div>
+          <div class="caption">
+            <small>01　 /　 ENGLISH</small>
+            <h2>Pocket<br>Set<span>.</span></h2>
+            <h3>출퇴근 10분, 영어 한 세트.</h3>
+            <a href="/pocketset">포켓세트 보기 ↗</a>
+          </div>
+          <div class="commute">
+            <div class="announcement" aria-live="polite" aria-atomic="true">
+              <strong lang="en">Can I get a coffee, please?</strong>
+              <p>커피 한 잔 주시겠어요?</p>
+            </div>
+            <div class="line" role="group" aria-label="학습 트랙별 예문">
+              <button aria-pressed="true">생활영어</button>
+              <button aria-pressed="false">토익</button>
+              <button aria-pressed="false">토플</button>
+            </div>
+          </div>
+        </section>
+        <section class="world hush">
+          <div class="apartment">
+            <img src="/assets/hush-room.webp" alt="왼쪽 창가에 공유기, 벽 쪽에 소파와 책상이 있는 거실" />
+            <canvas aria-hidden="true"></canvas>
+            <div class="room-spots" role="group" aria-label="방 안의 위치 선택">
+              <button data-spot="table" aria-label="테이블" aria-pressed="false"></button>
+              <button data-spot="sofa" aria-label="소파" aria-pressed="false"></button>
+              <button data-spot="desk" aria-label="책상" aria-pressed="true"></button>
+            </div>
+          </div>
+          <div class="caption">
+            <small>02　 /　 SPACE</small>
+            <h2>Hushfield<span>.</span></h2>
+            <h3>와이파이가 가장 잘 닿는 곳은?</h3>
+            <div class="room-mode" role="group" aria-label="시각화 선택">
+              <button aria-pressed="true">Wi-Fi</button><button aria-pressed="false">소리</button>
+            </div>
+            <div class="reading" aria-live="polite" aria-atomic="true">
+              <strong>책상</strong><b>−67 dBm</b><span>보통</span>
+            </div>
+            <p>방 안의 점을 눌러 자리를 비교해 보세요.</p>
+            <small class="simulation">시뮬레이션 · 실제 측정값이 아닙니다</small>
+          </div>
+        </section>
+        <section class="world fieldlab">
+          <video playsinline muted loop preload="none" poster="/lab/assets/horizon-G6OJfQGZ.jpg" aria-hidden="true"></video>
+          <div class="caption">
+            <small>03　 /　 DAILY LAB　 +　 <span class="count">01 — 05</span></small>
+            <h2 aria-live="polite">사건의 지평선</h2>
+            <a class="visit" href="/lab/horizon">실험 열기 ↗</a>
+          </div>
+          <div class="selector" role="group" aria-label="실험 선택"></div>
+        </section>
+        <section class="world about">
+          <small>ABOUT THE STUDIO</small>
+          <h2>Daily Lab</h2>
+          <p>출근길에 영어 한 문제를 풀고, 방 안의 소리를 살핍니다.<br>데일리랩은 일상에서 떠오른 질문을 앱과 웹 실험으로 만듭니다.</p>
+          <a href="mailto:dailylab.apps@gmail.com">dailylab.apps@gmail.com ↗</a>
+        </section>
+      </div>
       <header>
         <a class="emblem" href="#start" aria-label="Daily Lab 처음으로">
           <svg viewBox="0 0 52 36" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -73,10 +142,25 @@
           </svg>
         </a>
         <nav aria-label="프로젝트">
-          <a class="lab" href="/pocketset">포켓세트 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
-          <a class="lab" href="/lab">실험실 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+          <a class="lab" href="#projects">프로젝트 ↓</a>
+          <a class="lab" href="/lab">실험실 ↗</a>
+          <button class="menu" aria-expanded="false" aria-controls="index">목록 <span>☰</span></button>
         </nav>
       </header>
+      <div id="index" hidden>
+        <a href="#start">Intro</a>
+        <a href="#projects">PocketSet</a>
+        <a href="#hushfield">Hushfield</a>
+        <a href="#lab">Lab</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="dock" aria-label="프로젝트 이동" role="group">
+        <button aria-label="이전 장면">←</button>
+        <a href="#projects" aria-label="포켓세트"><i class="rail-mark">P</i></a>
+        <a href="#hushfield" aria-label="Hushfield"><i>∿</i></a>
+        <a href="#lab" aria-label="실험 선택"><i>✳</i></a>
+        <button aria-label="다음 장면">→</button>
+      </div>
       <footer>
         <nav aria-label="장면 이동">
           <button aria-label="첫 장면, 빛의 물결" aria-current="step"></button>
@@ -88,6 +172,8 @@
         <button class="pause" aria-label="자동 움직임 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 4 19 12 7 20Z"/></svg></button>
       </footer>
     </div>
+    <div class="stops" aria-hidden="true"><div id="projects"></div><div id="hushfield"></div><div id="lab"></div><div id="about"></div></div>
+  </div>
   </main>
 </body>
 </html>

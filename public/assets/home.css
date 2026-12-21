@@ -15,15 +15,15 @@
 }
 ::-webkit-scrollbar { display: none }
 body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif }
-.live main { height: 550svh }
 .stage {
-  position: fixed;
-  inset: 0;
+  position: sticky;
+  height: 100dvh;
+  top: 0;
   overflow: hidden;
   background: #030308 url(weave-poster.jpg) center / 100% 100% no-repeat;
 }
-canvas { width: 100%; height: 100%; display: none }
-.live canvas { display: block }
+.stage > canvas { width: 100%; height: 100%; display: none }
+.live .stage > canvas { display: block }
 .live .stage { background-image: none }
 h1 {
   position: absolute;
@@ -79,15 +79,15 @@ header svg, footer svg { filter: drop-shadow(0 1px 6px #03030a70) }
 .lab:hover svg { transform: translate(2px, -2px) }
 nav { display: flex; gap: 3px }
 header nav { gap: clamp(20px, 2.6vw, 44px); align-items: center }
-nav button { min-width: 30px; width: 2.75vw }
-nav button::before {
+footer nav button { min-width: 30px; width: 2.75vw }
+footer nav button::before {
   content: "";
   width: 100%;
   height: 2px;
   background: #ffffff50;
   transition: background .35s, transform .3s;
 }
-nav button[aria-current]::before, nav button:hover::before { background: white; transform: scaleY(1.45) }
+footer nav button[aria-current]::before, footer nav button:hover::before { background: white; transform: scaleY(1.45) }
 .jump {
   position: absolute;
   left: 50%;
@@ -100,7 +100,7 @@ nav button[aria-current]::before, nav button:hover::before { background: white; 
 }
 .jump svg { width: 17px }
 .jump:hover svg { transform: translateY(4px) }
-.jump.top svg { transform: rotate(180deg) }
+
 .pause { margin-right: -10px }
 .pause svg { width: 22px; stroke-width: 2.4 }
 .pause path:last-child { stroke-width: 1.6 }
@@ -112,7 +112,7 @@ nav button[aria-current]::before, nav button:hover::before { background: white; 
 @media(max-width: 650px) {
   .emblem svg { width: 37px }
   .lab { font-size: 14px }
-  nav button { min-width: 24px }
+  footer nav button { min-width: 24px }
   .jump { font-size: 9px }
 }
 @media (max-height: 490px) { :root { --inset: 3px } }
