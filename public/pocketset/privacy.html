@@ -17,7 +17,7 @@
 
   <aside class="summary" aria-labelledby="changes">
     <h2 id="changes">2027년 1월 1일부터 달라지는 점</h2>
-    <p>영어 답의 뜻을 확인하는 업체를 Anthropic에서 OpenAI로 변경해요. 기본 세트의 답을 다시 확인할 때와 직접 AI 회화나 문장 다듬기를 이용할 때 각각 어떤 정보가 전송되는지 아래에 설명해요.</p>
+    <p>영어 답의 뜻을 확인하는 업체를 Anthropic에서 OpenAI로 변경해요. 기본 세트의 답을 다시 확인할 때와 직접 AI 회화나 문장 다듬기를 이용할 때 각각 어떤 정보가 전송되는지 아래에 설명해요. AI 연습에서 재생할 음성은 Google Cloud Text-to-Speech로 만들어요.</p>
     <p>시행 전에는 아래에서 해당 날짜의 방침을 확인해 주세요.</p>
     <ul>
       <li><a href="/pocketset/privacy-20261226">2026년 12월 26일~31일 적용 방침</a></li>
@@ -59,7 +59,7 @@
     <p><strong>영어 듣기</strong>에는 학습용 단어와 문장, 대화를 미리 AI로 합성한 음성 파일을 써요. 필요한 음성 파일을 서버에서 내려받아 기기에 임시로 저장해요. 파일을 재생할 수 없을 때는 기기의 읽어 주기 기능을 사용해요. 이 과정에서 마이크를 켜거나 사용자의 목소리를 녹음하지 않아요.</p>
     <p>사용 통계에는 이메일·이름, 문제와 답으로 입력한 글자, 음성을 넣지 않고, 화면을 녹화하지 않아요. 광고나 다른 앱 추적에 쓰지 않아요.</p>
     <p><strong>기본 세트의 작문 채점</strong>은 앱이 먼저 처리해요. 판단이 어려운 답 중 일부만 OpenAI에 다시 물어봐요. 같은 문제와 답에 대한 판정이 있으면 그 결과를 다시 써요. 뜻이 통하면 정답으로 인정하고, 확인하기 어려우면 오답으로 기록하지 않고 보류해요.</p>
-    <p><strong>AI 실전 연습과 문장 다듬기</strong>를 선택하면 대화나 첨삭에 필요한 글을 OpenAI에 보내요. 음성 재생에는 읽을 문장을 보내요. 기본 세트 채점과 이 기능 모두 이름·이메일·계정 번호를 OpenAI에 따로 보내지 않아요. 직접 입력한 내용은 전송될 수 있으니 대화나 답에 개인정보를 적지 말아 주세요.</p>
+    <p><strong>AI 실전 연습과 문장 다듬기</strong>를 선택하면 대화나 첨삭에 필요한 글을 OpenAI에 보내요. 음성을 재생할 때는 읽을 문장을 Google Cloud Text-to-Speech에 보내요. 이름·이메일·계정 번호는 OpenAI나 Google의 음성 합성 서비스에 따로 보내지 않아요. 직접 입력한 내용은 전송될 수 있으니 대화나 답에 개인정보를 적지 말아 주세요.</p>
     <p><strong>말하기 연습</strong>은 기본으로 꺼져 있어요. 설정에서 켜고 마이크 버튼을 누르면 음성 인식 기능이 말한 내용을 글자로 바꿔요. 기기 안에서 음성을 인식할 수 없으면 기기의 기본 음성 인식 서비스로 소리가 전송될 수 있어요. 포켓세트는 목소리를 저장하거나 포켓세트 서버로 보내지 않아요. 인식된 글자는 제출 전에 고칠 수 있어요. 제출하면 직접 쓴 답과 똑같이 처리해요. 마이크 권한은 기기 설정에서 언제든 끌 수 있어요.</p>
     <p>로그인 없이 시작하면 공부 기록은 폰 안에만 저장되고 서버로 보내지 않아요. 나중에 로그인하면 그 기록이 계정으로 옮겨져요.</p>
   </section>
@@ -105,8 +105,9 @@
         <tr><td data-label="업체">Supabase Inc.</td><td data-label="맡긴 일">로그인 처리, 데이터베이스 보관, 학습용 합성 음성 파일 제공</td><td data-label="옮겨지는 정보">1번의 로그인 정보, 공부 기록, 작문 판정, AI 연습 이용·신고 기록, 접속 기록</td><td data-label="위치">싱가포르 (AWS)</td></tr>
         <tr><td data-label="업체">Vercel Inc.</td><td data-label="맡긴 일">앱 소개 페이지와 이 문서 제공</td><td data-label="옮겨지는 정보">접속 기록</td><td data-label="위치">미국 등</td></tr>
         <tr><td data-label="업체">Google LLC</td><td data-label="맡긴 일">사용 통계와 오류 기록 (Google Analytics for Firebase, Crashlytics)</td><td data-label="옮겨지는 정보">1번의 사용 통계·오류 기록</td><td data-label="위치">미국 등</td></tr>
+        <tr><td data-label="업체">Google LLC</td><td data-label="맡긴 일">AI 회화와 첨삭 표현의 음성 합성 (Google Cloud Text-to-Speech)</td><td data-label="옮겨지는 정보">음성으로 읽을 문장과 선택한 목소리</td><td data-label="위치">미국 등</td></tr>
         <tr><td data-label="업체">PostHog Inc.</td><td data-label="맡긴 일">사용 통계 분석</td><td data-label="옮겨지는 정보">1번의 사용 통계</td><td data-label="위치">미국</td></tr>
-        <tr><td data-label="업체">OpenAI OpCo, LLC</td><td data-label="맡긴 일">작문 채점, AI 회화·첨삭, 음성 합성</td><td data-label="옮겨지는 정보">기본 채점에는 영어 답, 과제, 대화 상황과 상대의 질문, 예시 답안과 채점 기준을 보내요. AI 연습과 첨삭에는 상황·과제, 최근 대화, 답변과 학습 목표를, 음성 합성에는 읽을 글을 보내요.</td><td data-label="위치">미국 등 (<a href="https://openai.com/ko-KR/policies/sub-processor-list/">처리 위치 안내</a>)</td></tr>
+        <tr><td data-label="업체">OpenAI OpCo, LLC</td><td data-label="맡긴 일">작문 채점, AI 회화·첨삭</td><td data-label="옮겨지는 정보">기본 채점에는 영어 답, 과제, 대화 상황과 상대의 질문, 예시 답안과 채점 기준을 보내요. AI 연습과 첨삭에는 상황·과제, 최근 대화, 답변과 학습 목표를 보내요.</td><td data-label="위치">미국 등 (<a href="https://openai.com/ko-KR/policies/sub-processor-list/">처리 위치 안내</a>)</td></tr>
       </table>
     </div>
     <p>정보는 앱을 쓰는 동안 수시로 암호화된 통신으로 옮겨지고, 3번의 보관 기간 동안 보관돼요. 로그인 없이 쓰면 공부 기록과 직접 쓴 답은 국외로 가지 않지만, 사용 통계와 오류 기록은 로그인과 관계없이 옮겨져요. 국외 이전을 원하지 않으면 계정을 삭제하고 앱을 지우면 돼요.</p>
